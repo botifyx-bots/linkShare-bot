@@ -1,0 +1,68 @@
+{
+  "name": "TG File links/Sharing Bot",
+  "description": "link sharing bot. you can share you private links",
+  "keywords": [
+    "telegram",
+    "links",
+    "sharing"
+  ],
+  "repository": "https://github.com/botifyx-bots/Links-Sharing",
+  "logo": "https://telegra.ph/file/1c8b9e7a0cbbf2d9b4e5c.jpg",
+  "env": {
+    "TG_BOT_TOKEN": {
+      "description": "Your Bot token, Get it from @Botfather",
+      "value": "",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram numeric user ID; required",
+      "value": "",
+      "required": true
+    },
+    "APP_ID": {
+      "description": "your app id, take it from my.telegram.org",
+      "value": "",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "your api hash, take it from my.telegram.org",
+      "value": "",
+      "required": true
+    },
+    "ADMINS": {
+      "description": "A space separated list of user_ids of Admins, they can only create links",
+      "value": "",
+      "required": false
+    },
+    "DB_URI": {
+      "description": "MongoDB connection URI used by the bot",
+      "value": "",
+      "required": true
+    },
+    "DB_NAME": {
+      "description": "MongoDB database name",
+      "value": "linkssharing"
+    },
+    "PORT": {
+      "description": "HTTP health-check port",
+      "value": "8080",
+      "required": false
+    },
+    "DATABASE_CHANNEL": {
+      "description": "Optional channel ID used by /genlink",
+      "value": "",
+      "required": false
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
